@@ -1,0 +1,55 @@
+# Build directories
+build/
+out/
+cmake-build-*/
+
+# CMake generated files (normally inside build/)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+
+# Visual Studio / MSVC build artifacts
+.vs/
+x64/
+Win32/
+*.exe
+*.obj
+*.o
+*.lib
+*.a
+*.exp
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.gch
+*.tlog
+*.lastbuildstate
+*.recipe
+*.suo
+*.user
+*.userosscache
+
+# CUDA compiled artifacts
+*.cubin
+*.fatbin
+*.ptx
+
+# Shared libraries / bytecode
+*.dll
+*.so
+*.dylib
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+
+# Logs
+*.log
+
+# Local Python environments / caches
+.venv/
+venv/
+.pytest_cache/
