@@ -1,11 +1,11 @@
 
 @echo off
 
-if not exist build\Release\cuda_demo.exe (
+if not exist e:\cuda_study\c++\pro\build\Release\cuda_demo.exe (
     echo Executable not found! Please build first.
     pause
     exit /b 1
 )
 
-build\Release\cuda_demo.exe
+e:\cuda_study\c++\pro\build\Release\cuda_demo.exe
 
