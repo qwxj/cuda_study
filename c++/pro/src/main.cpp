@@ -2,6 +2,8 @@
 #include "interface/cudaMath.h"
 #include "tests/testCudaMath.h"
 #include "tests/testKernel.h"
+#include "tests/testMemoryAccess.h"
+
 
 int main()
 {
@@ -23,7 +25,8 @@ int main()
     // testKernalMatrixAdd();                           // 核函数矩阵加（一维索引）
     // testKernalMatrixAdd2D();                         // 核函数矩阵加（二维索引）
     // testVectorMultiply();                            // 核函数向量逐元素乘
-    testMatrixTranspose2D();                           // 核函数二维矩阵转置
+    // testMatrixTranspose2D();                           // 核函数二维矩阵转置
+    testGlobalMemoryAccess();
 
     return 0;
 }
