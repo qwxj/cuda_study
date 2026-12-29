@@ -6,6 +6,7 @@
 class CudaMemoryTransfer
 {
 public:
+    explicit CudaMemoryTransfer(cudaStream_t stream);
     CudaMemoryTransfer();
     ~CudaMemoryTransfer();
 
@@ -23,6 +24,7 @@ public:
 private:
     
     cudaStream_t m_stream = nullptr;
-
+    
+    bool m_ownsStream = true;
 
 };

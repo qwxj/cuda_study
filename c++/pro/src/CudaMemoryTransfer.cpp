@@ -12,14 +12,24 @@ static void checkCuda(cudaError_t err)
     }
 }
 
+CudaMemoryTransfer::CudaMemoryTransfer(cudaStream_t stream)
+    : m_stream(stream), m_ownsStream(false)
+{
+    if (m_stream == nullptr)
+        throw std::invalid_argument("Invalid CUDA stream");
+}
+
+
+
 CudaMemoryTransfer::CudaMemoryTransfer()
 {
     checkCuda(cudaStreamCreate(&m_stream));
+    m_ownsStream = true;
 }
 
 CudaMemoryTransfer::~CudaMemoryTransfer()
 {
-    if (m_stream != nullptr)
+    if (m_stream != nullptr && m_ownsStream)
     {
         cudaStreamSynchronize(m_stream);
         cudaStreamDestroy(m_stream);
