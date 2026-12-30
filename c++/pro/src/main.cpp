@@ -3,6 +3,8 @@
 #include "tests/testCudaMath.h"
 #include "tests/testKernel.h"
 #include "tests/testMemoryAccess.h"
+#include "tests/testFp32Compute.h"
+#include "tests/testSharedMemory.h"
 
 
 int main()
@@ -26,7 +28,10 @@ int main()
     // testKernalMatrixAdd2D();                         // 核函数矩阵加（二维索引）
     // testVectorMultiply();                            // 核函数向量逐元素乘
     // testMatrixTranspose2D();                           // 核函数二维矩阵转置
-    testGlobalMemoryAccess();
+    // testGlobalMemoryAccess();                          // 测试数据连读读取与跨指定长度读取性能
+    // testFp32Compute();                                  // 测试当前显卡性能
+    testSharedMemory();                                 // 测试共享内存对性能的影响
+
 
     return 0;
 }
